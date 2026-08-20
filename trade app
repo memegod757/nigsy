@@ -1,0 +1,4272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nigs Tutorial - Login</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #17233a,
+            #080d18 60%
+        );
+
+    color: white;
+}
+
+
+/* LOGIN BOX */
+
+.login-container {
+    width: 400px;
+    max-width: 90%;
+
+    background: #111927;
+
+    border: 1px solid #29364c;
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    box-shadow:
+        0 20px 60px
+        rgba(0,0,0,0.45);
+}
+
+
+/* LOGO */
+
+.logo {
+    text-align: center;
+
+    font-size: 30px;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.logo span {
+    color: #22c55e;
+}
+
+
+/* TITLE */
+
+.subtitle {
+    text-align: center;
+
+    color: #8995a8;
+
+    margin-bottom: 30px;
+}
+
+
+/* TABS */
+
+.tabs {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    background: #0b111d;
+
+    border-radius: 8px;
+
+    padding: 4px;
+
+    margin-bottom: 25px;
+}
+
+.tab {
+    background: transparent;
+
+    color: #8995a8;
+
+    border: none;
+
+    padding: 11px;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+}
+
+.tab.active {
+    background: #202b3d;
+
+    color: white;
+}
+
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+
+    color: #8995a8;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+
+    padding: 14px;
+
+    background: #0b111d;
+
+    border: 1px solid #29364c;
+
+    border-radius: 8px;
+
+    color: white;
+
+    font-size: 15px;
+
+    outline: none;
+}
+
+input:focus {
+    border-color: #22c55e;
+}
+
+
+/* MAIN BUTTON */
+
+.submit-button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #22c55e;
+
+    color: #06100a;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #16a34a;
+}
+
+
+/* MESSAGE */
+
+.message {
+    min-height: 20px;
+
+    text-align: center;
+
+    margin-top: 18px;
+
+    font-size: 14px;
+}
+
+
+/* DEMO NOTICE */
+
+.notice {
+    margin-top: 25px;
+
+    padding: 14px;
+
+    background: #0b111d;
+
+    border-radius: 8px;
+
+    color: #8995a8;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+
+    color: #64748b;
+
+    margin-top: 25px;
+
+    font-size: 12px;
+}
+
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+
+    .login-container {
+        padding: 25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="login-container">
+
+
+    <!-- LOGO -->
+
+    <div class="logo">
+
+        NIGS
+        <span>
+            TUTORIAL
+        </span>
+
+    </div>
+
+
+    <div class="subtitle">
+
+        Learn. Practice. Trade.
+
+    </div>
+
+
+    <!-- TABS -->
+
+    <div class="tabs">
+
+        <button
+            class="tab active"
+            id="loginTab"
+            onclick="showLogin()"
+        >
+            Login
+        </button>
+
+
+        <button
+            class="tab"
+            id="signupTab"
+            onclick="showSignup()"
+        >
+            Sign Up
+        </button>
+
+    </div>
+
+
+    <!-- LOGIN FORM -->
+
+    <form
+        id="loginForm"
+        onsubmit="login(event)"
+    >
+
+        <div class="form-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                id="loginUsername"
+                type="text"
+                placeholder="Enter username"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Enter password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            class="submit-button"
+            type="submit"
+        >
+            LOGIN
+        </button>
+
+    </form>
+
+
+    <!-- SIGNUP FORM -->
+
+    <form
+        id="signupForm"
+        onsubmit="signup(event)"
+        style="display:none;"
+    >
+
+        <div class="form-group">
+
+            <label>
+                Username
+            </label>
+
+            <input
+                id="signupUsername"
+                type="text"
+                placeholder="Choose a username"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Password
+            </label>
+
+            <input
+                id="signupPassword"
+                type="password"
+                placeholder="Create a password"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label>
+                Confirm Password
+            </label>
+
+            <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Confirm password"
+                required
+            >
+
+        </div>
+
+
+        <button
+            class="submit-button"
+            type="submit"
+        >
+            CREATE ACCOUNT
+        </button>
+
+    </form>
+
+
+    <!-- MESSAGE -->
+
+    <div
+        class="message"
+        id="message"
+    ></div>
+
+
+    <!-- NOTICE -->
+
+    <div class="notice">
+
+        This is a demo paper-trading website.
+        Your login is stored only in this browser.
+        No real money or financial account is connected.
+
+    </div>
+
+
+    <div class="footer">
+
+        Nigs Tutorial © 2026
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+/* =====================================
+   SHOW LOGIN
+===================================== */
+
+function showLogin() {
+
+    document.getElementById(
+        "loginForm"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "signupForm"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "loginTab"
+    ).classList.add("active");
+
+
+    document.getElementById(
+        "signupTab"
+    ).classList.remove("active");
+
+
+    clearMessage();
+
+}
+
+
+/* =====================================
+   SHOW SIGNUP
+===================================== */
+
+function showSignup() {
+
+    document.getElementById(
+        "loginForm"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "signupForm"
+    ).style.display = "block";
+
+
+    document.getElementById(
+        "loginTab"
+    ).classList.remove("active");
+
+
+    document.getElementById(
+        "signupTab"
+    ).classList.add("active");
+
+
+    clearMessage();
+
+}
+
+
+/* =====================================
+   SIGN UP
+===================================== */
+
+function signup(event) {
+
+    event.preventDefault();
+
+
+    const username =
+        document.getElementById(
+            "signupUsername"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "signupPassword"
+        ).value;
+
+
+    const confirmPassword =
+        document.getElementById(
+            "confirmPassword"
+        ).value;
+
+
+    if (
+        username.length < 3
+    ) {
+
+        showMessage(
+            "Username must be at least 3 characters.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    if (
+        password.length < 4
+    ) {
+
+        showMessage(
+            "Password must be at least 4 characters.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    if (
+        password !==
+        confirmPassword
+    ) {
+
+        showMessage(
+            "Passwords do not match.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    /* SAVE DEMO ACCOUNT */
+
+    const account = {
+
+        username: username,
+
+        password: password
+
+    };
+
+
+    localStorage.setItem(
+        "nigs_account",
+        JSON.stringify(account)
+    );
+
+
+    /* START PAPER ACCOUNT */
+
+    localStorage.setItem(
+        "tradex_balance",
+        "10000"
+    );
+
+
+    localStorage.setItem(
+        "tradex_holdings",
+        "0"
+    );
+
+
+    localStorage.setItem(
+        "nigs_holdings",
+        JSON.stringify({
+
+            BTC: 0,
+
+            ETH: 0,
+
+            AAPL: 0,
+
+            TSLA: 0
+
+        })
+    );
+
+
+    localStorage.removeItem(
+        "tradex_history"
+    );
+
+
+    showMessage(
+        "Account created! Redirecting...",
+        false
+    );
+
+
+    setTimeout(
+        function() {
+
+            window.location.href =
+                "index.html";
+
+        },
+        1000
+    );
+
+}
+
+
+/* =====================================
+   LOGIN
+===================================== */
+
+function login(event) {
+
+    event.preventDefault();
+
+
+    const username =
+        document.getElementById(
+            "loginUsername"
+        ).value.trim();
+
+
+    const password =
+        document.getElementById(
+            "loginPassword"
+        ).value;
+
+
+    const saved =
+        localStorage.getItem(
+            "nigs_account"
+        );
+
+
+    if (!saved) {
+
+        showMessage(
+            "No account found. Please sign up first.",
+            true
+        );
+
+        return;
+
+    }
+
+
+    const account =
+        JSON.parse(saved);
+
+
+    if (
+        username ===
+        account.username &&
+        password ===
+        account.password
+    ) {
+
+
+        localStorage.setItem(
+            "nigs_logged_in",
+            "true"
+        );
+
+
+        localStorage.setItem(
+            "nigs_username",
+            username
+        );
+
+
+        showMessage(
+            "Login successful! Redirecting...",
+            false
+        );
+
+
+        setTimeout(
+            function() {
+
+                window.location.href =
+                    "index.html";
+
+            },
+            700
+        );
+
+
+    } else {
+
+        showMessage(
+            "Incorrect username or password.",
+            true
+        );
+
+    }
+
+}
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+function showMessage(
+    text,
+    error
+) {
+
+    const message =
+        document.getElementById(
+            "message"
+        );
+
+
+    message.textContent =
+        text;
+
+
+    message.style.color =
+        error
+            ? "#ef4444"
+            : "#22c55e";
+
+}
+
+
+function clearMessage() {
+
+    document.getElementById(
+        "message"
+    ).textContent = "";
+
+}
+
+
+/* =====================================
+   CHECK EXISTING LOGIN
+===================================== */
+
+window.addEventListener(
+    "load",
+    function() {
+
+        const loggedIn =
+            localStorage.getItem(
+                "nigs_logged_in"
+            );
+
+
+        if (
+            loggedIn ===
+            "true"
+        ) {
+
+            showMessage(
+                "You're already logged in.",
+                false
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TradeX Markets</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+     ========================= -->
+
+<header>
+
+    <div class="logo">
+        TRADE<span>X</span>
+    </div>
+
+
+    <nav>
+
+        <a href="index.html">
+            Dashboard
+        </a>
+
+        <a href="markets.html">
+            Markets
+        </a>
+
+        <a href="index.html#learn">
+            Learn
+        </a>
+
+        <a href="index.html#paper-trading">
+            Paper Trading
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+     ========================= -->
+
+<main>
+
+
+    <section class="welcome">
+
+        <p>
+            MARKETS
+        </p>
+
+        <h1>
+            Explore Markets
+        </h1>
+
+        <p>
+            Track simulated market prices
+            and choose an asset to trade.
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         SEARCH
+         ========================= -->
+
+    <section class="market-search">
+
+        <input
+            type="text"
+            id="marketSearch"
+            placeholder="Search BTC, ETH, AAPL, TSLA..."
+        >
+
+    </section>
+
+
+
+    <!-- =========================
+         MARKET TABLE
+         ========================= -->
+
+    <section class="market-table">
+
+
+        <div class="market-header">
+
+            <span>
+                Asset
+            </span>
+
+            <span>
+                Price
+            </span>
+
+            <span>
+                Change
+            </span>
+
+            <span>
+                Action
+            </span>
+
+        </div>
+
+
+
+        <!-- BTC -->
+
+        <div
+            class="market-row"
+            data-name="bitcoin btc"
+        >
+
+            <div>
+
+                <strong>
+                    ₿ BTC
+                </strong>
+
+                <small>
+                    Bitcoin
+                </small>
+
+            </div>
+
+
+            <strong id="marketBTC">
+                $68,420.50
+            </strong>
+
+
+            <span
+                class="positive"
+                id="btcChange"
+            >
+                +2.45%
+            </span>
+
+
+            <button
+                onclick="tradeAsset('BTC')"
+            >
+                Trade
+            </button>
+
+        </div>
+
+
+
+        <!-- ETH -->
+
+        <div
+            class="market-row"
+            data-name="ethereum eth"
+        >
+
+            <div>
+
+                <strong>
+                    Ξ ETH
+                </strong>
+
+                <small>
+                    Ethereum
+                </small>
+
+            </div>
+
+
+            <strong id="marketETH">
+                $3,420.00
+            </strong>
+
+
+            <span
+                class="positive"
+                id="ethChange"
+            >
+                +1.72%
+            </span>
+
+
+            <button
+                onclick="tradeAsset('ETH')"
+            >
+                Trade
+            </button>
+
+        </div>
+
+
+
+        <!-- AAPL -->
+
+        <div
+            class="market-row"
+            data-name="apple aapl"
+        >
+
+            <div>
+
+                <strong>
+                    AAPL
+                </strong>
+
+                <small>
+                    Apple Inc.
+                </small>
+
+            </div>
+
+
+            <strong id="marketAAPL">
+                $227.10
+            </strong>
+
+
+            <span
+                class="positive"
+                id="aaplChange"
+            >
+                +0.85%
+            </span>
+
+
+            <button
+                onclick="tradeAsset('AAPL')"
+            >
+                Trade
+            </button>
+
+        </div>
+
+
+
+        <!-- TSLA -->
+
+        <div
+            class="market-row"
+            data-name="tesla tsla"
+        >
+
+            <div>
+
+                <strong>
+                    TSLA
+                </strong>
+
+                <small>
+                    Tesla Inc.
+                </small>
+
+            </div>
+
+
+            <strong id="marketTSLA">
+                $341.20
+            </strong>
+
+
+            <span
+                class="negative"
+                id="tslaChange"
+            >
+                -0.64%
+            </span>
+
+
+            <button
+                onclick="tradeAsset('TSLA')"
+            >
+                Trade
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =========================
+         MARKET INFORMATION
+         ========================= -->
+
+    <section class="market-info">
+
+        <h2>
+            Market Information
+        </h2>
+
+        <p id="selectedMarket">
+
+            Select an asset and click
+            "Trade" to continue.
+
+        </p>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+     ========================= -->
+
+<script>
+
+
+// =========================
+// STARTING PRICES
+// =========================
+
+let prices = {
+
+    BTC: 68420.50,
+
+    ETH: 3420.00,
+
+    AAPL: 227.10,
+
+    TSLA: 341.20
+
+};
+
+
+
+// =========================
+// SEARCH
+// =========================
+
+const searchBox =
+    document.getElementById(
+        "marketSearch"
+    );
+
+
+const marketRows =
+    document.querySelectorAll(
+        ".market-row"
+    );
+
+
+searchBox.addEventListener(
+    "input",
+    function () {
+
+        const searchText =
+            searchBox.value
+                .toLowerCase()
+                .trim();
+
+
+        marketRows.forEach(
+            function (row) {
+
+                const name =
+                    row.dataset.name
+                        .toLowerCase();
+
+
+                if (
+                    name.includes(searchText)
+                ) {
+
+                    row.style.display =
+                        "grid";
+
+                } else {
+
+                    row.style.display =
+                        "none";
+
+                }
+
+            }
+        );
+
+    }
+);
+
+
+
+// =========================
+// TRADE BUTTON
+// =========================
+
+function tradeAsset(symbol) {
+
+    localStorage.setItem(
+        "tradex_selected_asset",
+        symbol
+    );
+
+
+    document.getElementById(
+        "selectedMarket"
+    ).textContent =
+        symbol +
+        " selected. Opening paper trading...";
+
+
+    setTimeout(
+        function () {
+
+            window.location.href =
+                "index.html#paper-trading";
+
+        },
+        500
+    );
+
+}
+
+
+
+// =========================
+// RANDOM PRICE MOVEMENT
+// =========================
+
+function updatePrices() {
+
+
+    prices.BTC +=
+        (Math.random() - 0.5) *
+        200;
+
+
+    prices.ETH +=
+        (Math.random() - 0.5) *
+        12;
+
+
+    prices.AAPL +=
+        (Math.random() - 0.5) *
+        1;
+
+
+    prices.TSLA +=
+        (Math.random() - 0.5) *
+        2;
+
+
+
+    // Prevent negative prices
+
+    if (prices.BTC < 1) {
+        prices.BTC = 1;
+    }
+
+    if (prices.ETH < 1) {
+        prices.ETH = 1;
+    }
+
+    if (prices.AAPL < 1) {
+        prices.AAPL = 1;
+    }
+
+    if (prices.TSLA < 1) {
+        prices.TSLA = 1;
+    }
+
+
+
+    // Update screen
+
+    document.getElementById(
+        "marketBTC"
+    ).textContent =
+        "$" +
+        prices.BTC.toFixed(2);
+
+
+    document.getElementById(
+        "marketETH"
+    ).textContent =
+        "$" +
+        prices.ETH.toFixed(2);
+
+
+    document.getElementById(
+        "marketAAPL"
+    ).textContent =
+        "$" +
+        prices.AAPL.toFixed(2);
+
+
+    document.getElementById(
+        "marketTSLA"
+    ).textContent =
+        "$" +
+        prices.TSLA.toFixed(2);
+
+}
+
+
+
+// Update prices every 2 seconds
+
+setInterval(
+    updatePrices,
+    2000
+);
+
+</script>
+
+
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>TradeX Portfolio</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        TRADE<span>X</span>
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            Dashboard
+        </a>
+
+        <a href="markets.html">
+            Markets
+        </a>
+
+        <a href="portfolio.html">
+            Portfolio
+        </a>
+
+        <a href="index.html#learn">
+            Learn
+        </a>
+
+        <a href="index.html#paper-trading">
+            Paper Trading
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+
+    <!-- =========================
+         PORTFOLIO HEADER
+         ========================= -->
+
+    <section class="welcome">
+
+        <p>
+            PORTFOLIO
+        </p>
+
+        <h1>
+            Your Portfolio
+        </h1>
+
+        <p>
+            Track your virtual investments
+            and paper-trading performance.
+        </p>
+
+    </section>
+
+
+    <!-- =========================
+         SUMMARY
+         ========================= -->
+
+    <section class="cards">
+
+
+        <div class="card">
+
+            <p>
+                Total Portfolio
+            </p>
+
+            <h2 id="totalPortfolio">
+                $10,000.00
+            </h2>
+
+            <span>
+                Current Value
+            </span>
+
+        </div>
+
+
+        <div class="card">
+
+            <p>
+                Available Cash
+            </p>
+
+            <h2 id="portfolioCash">
+                $10,000.00
+            </h2>
+
+            <span>
+                Ready to trade
+            </span>
+
+        </div>
+
+
+        <div class="card">
+
+            <p>
+                Total P/L
+            </p>
+
+            <h2 id="totalProfit">
+                $0.00
+            </h2>
+
+            <span>
+                Paper trading
+            </span>
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         HOLDINGS
+         ========================= -->
+
+    <section class="portfolio-section">
+
+        <h2>
+            Holdings
+        </h2>
+
+
+        <div class="portfolio-table">
+
+
+            <div class="portfolio-header">
+
+                <span>
+                    Asset
+                </span>
+
+                <span>
+                    Quantity
+                </span>
+
+                <span>
+                    Price
+                </span>
+
+                <span>
+                    Value
+                </span>
+
+            </div>
+
+
+            <!-- BTC -->
+
+            <div class="portfolio-row">
+
+                <strong>
+                    ₿ BTC
+                </strong>
+
+                <span id="btcQuantity">
+                    0
+                </span>
+
+                <span id="btcPrice">
+                    $68,420.50
+                </span>
+
+                <strong id="btcValue">
+                    $0.00
+                </strong>
+
+            </div>
+
+
+            <!-- ETH -->
+
+            <div class="portfolio-row">
+
+                <strong>
+                    Ξ ETH
+                </strong>
+
+                <span id="ethQuantity">
+                    0
+                </span>
+
+                <span id="ethPrice">
+                    $3,420.00
+                </span>
+
+                <strong id="ethValue">
+                    $0.00
+                </strong>
+
+            </div>
+
+
+            <!-- AAPL -->
+
+            <div class="portfolio-row">
+
+                <strong>
+                    AAPL
+                </strong>
+
+                <span id="aaplQuantity">
+                    0
+                </span>
+
+                <span id="aaplPrice">
+                    $227.10
+                </span>
+
+                <strong id="aaplValue">
+                    $0.00
+                </strong>
+
+            </div>
+
+
+            <!-- TSLA -->
+
+            <div class="portfolio-row">
+
+                <strong>
+                    TSLA
+                </strong>
+
+                <span id="tslaQuantity">
+                    0
+                </span>
+
+                <span id="tslaPrice">
+                    $341.20
+                </span>
+
+                <strong id="tslaValue">
+                    $0.00
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         TRADE HISTORY
+         ========================= -->
+
+    <section class="portfolio-section">
+
+        <h2>
+            Trade History
+        </h2>
+
+
+        <div id="portfolioHistory">
+
+            <p>
+                No trades yet.
+            </p>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+
+// ========================================
+// LOAD ACCOUNT
+// ========================================
+
+let balance =
+    Number(
+        localStorage.getItem(
+            "tradex_balance"
+        )
+    )
+    || 10000;
+
+
+let holdings =
+    JSON.parse(
+        localStorage.getItem(
+            "tradex_holdings"
+        )
+    )
+    || {
+
+        BTC: 0,
+        ETH: 0,
+        AAPL: 0,
+        TSLA: 0
+
+    };
+
+
+let tradeHistory =
+    JSON.parse(
+        localStorage.getItem(
+            "tradex_history"
+        )
+    )
+    || [];
+
+
+// ========================================
+// PRICES
+// ========================================
+
+let prices = {
+
+    BTC: 68420.50,
+
+    ETH: 3420.00,
+
+    AAPL: 227.10,
+
+    TSLA: 341.20
+
+};
+
+
+// ========================================
+// UPDATE PORTFOLIO
+// ========================================
+
+function updatePortfolio() {
+
+
+    // BTC
+
+    const btcValue =
+        holdings.BTC *
+        prices.BTC;
+
+
+    document.getElementById(
+        "btcQuantity"
+    ).textContent =
+        holdings.BTC.toFixed(6);
+
+
+    document.getElementById(
+        "btcPrice"
+    ).textContent =
+        "$" +
+        prices.BTC.toFixed(2);
+
+
+    document.getElementById(
+        "btcValue"
+    ).textContent =
+        "$" +
+        btcValue.toFixed(2);
+
+
+
+    // ETH
+
+    const ethValue =
+        holdings.ETH *
+        prices.ETH;
+
+
+    document.getElementById(
+        "ethQuantity"
+    ).textContent =
+        holdings.ETH.toFixed(6);
+
+
+    document.getElementById(
+        "ethPrice"
+    ).textContent =
+        "$" +
+        prices.ETH.toFixed(2);
+
+
+    document.getElementById(
+        "ethValue"
+    ).textContent =
+        "$" +
+        ethValue.toFixed(2);
+
+
+
+    // AAPL
+
+    const aaplValue =
+        holdings.AAPL *
+        prices.AAPL;
+
+
+    document.getElementById(
+        "aaplQuantity"
+    ).textContent =
+        holdings.AAPL.toFixed(4);
+
+
+    document.getElementById(
+        "aaplPrice"
+    ).textContent =
+        "$" +
+        prices.AAPL.toFixed(2);
+
+
+    document.getElementById(
+        "aaplValue"
+    ).textContent =
+        "$" +
+        aaplValue.toFixed(2);
+
+
+
+    // TSLA
+
+    const tslaValue =
+        holdings.TSLA *
+        prices.TSLA;
+
+
+    document.getElementById(
+        "tslaQuantity"
+    ).textContent =
+        holdings.TSLA.toFixed(4);
+
+
+    document.getElementById(
+        "tslaPrice"
+    ).textContent =
+        "$" +
+        prices.TSLA.toFixed(2);
+
+
+    document.getElementById(
+        "tslaValue"
+    ).textContent =
+        "$" +
+        tslaValue.toFixed(2);
+
+
+
+    // TOTAL
+
+    const investments =
+        btcValue +
+        ethValue +
+        aaplValue +
+        tslaValue;
+
+
+    const total =
+        balance +
+        investments;
+
+
+    const profit =
+        total -
+        10000;
+
+
+    document.getElementById(
+        "totalPortfolio"
+    ).textContent =
+        "$" +
+        total.toFixed(2);
+
+
+    document.getElementById(
+        "portfolioCash"
+    ).textContent =
+        "$" +
+        balance.toFixed(2);
+
+
+    document.getElementById(
+        "totalProfit"
+    ).textContent =
+        (profit >= 0 ? "+$" : "-$") +
+        Math.abs(profit).toFixed(2);
+
+}
+
+
+// ========================================
+// TRADE HISTORY
+// ========================================
+
+function updateHistory() {
+
+
+    const history =
+        document.getElementById(
+            "portfolioHistory"
+        );
+
+
+    if (
+        tradeHistory.length === 0
+    ) {
+
+        history.innerHTML =
+            "<p>No trades yet.</p>";
+
+        return;
+
+    }
+
+
+    history.innerHTML = "";
+
+
+    tradeHistory.forEach(
+        function(trade) {
+
+            const item =
+                document.createElement(
+                    "div"
+                );
+
+
+            item.className =
+                "history-item";
+
+
+            item.innerHTML = `
+
+                <strong>
+                    ${trade.type}
+                    ${trade.asset}
+                </strong>
+
+                <span>
+                    $${trade.amount.toFixed(2)}
+                </span>
+
+                <small>
+
+                    ${trade.units.toFixed(6)}
+                    ${trade.asset}
+
+                    @ $${trade.price.toFixed(2)}
+
+                    <br>
+
+                    ${trade.time}
+
+                </small>
+
+            `;
+
+
+            history.appendChild(
+                item
+            );
+
+        }
+    );
+
+}
+
+
+// ========================================
+// SIMULATED MARKET MOVEMENT
+// ========================================
+
+function updatePrices() {
+
+
+    prices.BTC +=
+        (Math.random() - 0.5) *
+        200;
+
+
+    prices.ETH +=
+        (Math.random() - 0.5) *
+        12;
+
+
+    prices.AAPL +=
+        (Math.random() - 0.5);
+
+
+    prices.TSLA +=
+        (Math.random() - 0.5) *
+        2;
+
+
+    updatePortfolio();
+
+}
+
+
+// ========================================
+// START
+// ========================================
+
+updatePortfolio();
+
+updateHistory();
+
+
+setInterval(
+    updatePrices,
+    2000
+);
+
+</script>
+
+
+</body>
+
+</html>
+/* =====================================================
+   TRADEX PAPER TRADING SYSTEM
+===================================================== */
+
+
+/* =====================================================
+   ACCOUNT SETTINGS
+===================================================== */
+
+let balance =
+    Number(
+        localStorage.getItem("tradex_balance")
+    );
+
+let holdings =
+    Number(
+        localStorage.getItem("tradex_holdings")
+    );
+
+let invested =
+    Number(
+        localStorage.getItem("tradex_invested")
+    );
+
+
+/* DEFAULT ACCOUNT */
+
+if (isNaN(balance)) {
+    balance = 10000;
+}
+
+if (isNaN(holdings)) {
+    holdings = 0;
+}
+
+if (isNaN(invested)) {
+    invested = 0;
+}
+
+
+/* =====================================================
+   BTC PRICE
+===================================================== */
+
+let btcPrice = 68420.50;
+
+
+/* =====================================================
+   SAVE ACCOUNT
+===================================================== */
+
+function saveAccount() {
+
+    localStorage.setItem(
+        "tradex_balance",
+        balance
+    );
+
+    localStorage.setItem(
+        "tradex_holdings",
+        holdings
+    );
+
+    localStorage.setItem(
+        "tradex_invested",
+        invested
+    );
+
+}
+
+
+/* =====================================================
+   GET TRADE HISTORY
+===================================================== */
+
+function getHistory() {
+
+    return JSON.parse(
+        localStorage.getItem(
+            "tradex_history"
+        ) || "[]"
+    );
+
+}
+
+
+/* =====================================================
+   SAVE TRADE
+===================================================== */
+
+function saveTrade(
+    type,
+    amount,
+    price
+) {
+
+    const history =
+        getHistory();
+
+
+    history.push({
+
+        type: type,
+
+        asset: "BTC",
+
+        amount: amount,
+
+        price: price,
+
+        time:
+            new Date().toLocaleString()
+
+    });
+
+
+    localStorage.setItem(
+        "tradex_history",
+        JSON.stringify(history)
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE DASHBOARD
+===================================================== */
+
+function updateDashboard() {
+
+    const balanceElement =
+        document.getElementById(
+            "balance"
+        );
+
+
+    const cashElement =
+        document.getElementById(
+            "cashValue"
+        );
+
+
+    const portfolioElement =
+        document.getElementById(
+            "portfolioValue"
+        );
+
+
+    const holdingsElement =
+        document.getElementById(
+            "holdings"
+        );
+
+
+    const estimatedUnitsElement =
+        document.getElementById(
+            "estimatedBTC"
+        );
+
+
+    const orderValueElement =
+        document.getElementById(
+            "orderValue"
+        );
+
+
+    if (balanceElement) {
+
+        balanceElement.textContent =
+            "$" +
+            balance.toFixed(2);
+
+    }
+
+
+    if (cashElement) {
+
+        cashElement.textContent =
+            "$" +
+            balance.toFixed(2);
+
+    }
+
+
+    if (holdingsElement) {
+
+        holdingsElement.textContent =
+            holdings.toFixed(6) +
+            " BTC";
+
+    }
+
+
+    const btcValue =
+        holdings *
+        btcPrice;
+
+
+    const portfolioValue =
+        balance +
+        btcValue;
+
+
+    if (portfolioElement) {
+
+        portfolioElement.textContent =
+            "$" +
+            portfolioValue.toFixed(2);
+
+    }
+
+
+    const amountInput =
+        document.getElementById(
+            "tradeAmount"
+        );
+
+
+    if (
+        amountInput &&
+        estimatedUnitsElement &&
+        orderValueElement
+    ) {
+
+        const amount =
+            Number(
+                amountInput.value
+            ) || 0;
+
+
+        const units =
+            amount /
+            btcPrice;
+
+
+        estimatedUnitsElement.textContent =
+            units.toFixed(6) +
+            " BTC";
+
+
+        orderValueElement.textContent =
+            "$" +
+            amount.toFixed(2);
+
+    }
+
+}
+
+
+/* =====================================================
+   BUY BTC
+===================================================== */
+
+function buyBTC() {
+
+    const amountInput =
+        document.getElementById(
+            "tradeAmount"
+        );
+
+
+    if (!amountInput) {
+        return;
+    }
+
+
+    const amount =
+        Number(
+            amountInput.value
+        );
+
+
+    if (
+        !amount ||
+        amount <= 0
+    ) {
+
+        alert(
+            "Please enter a valid amount."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        amount >
+        balance
+    ) {
+
+        alert(
+            "You don't have enough virtual money."
+        );
+
+        return;
+
+    }
+
+
+    const btcBought =
+        amount /
+        btcPrice;
+
+
+    balance -= amount;
+
+    holdings += btcBought;
+
+    invested += amount;
+
+
+    saveAccount();
+
+
+    saveTrade(
+        "BUY",
+        amount,
+        btcPrice
+    );
+
+
+    updateDashboard();
+
+
+    amountInput.value = "";
+
+
+    alert(
+
+        "BUY order placed!\n\n" +
+
+        "BTC: " +
+        btcBought.toFixed(6) +
+        "\n" +
+
+        "Amount: $" +
+        amount.toFixed(2)
+
+    );
+
+}
+
+
+/* =====================================================
+   SELL BTC
+===================================================== */
+
+function sellBTC() {
+
+    const amountInput =
+        document.getElementById(
+            "tradeAmount"
+        );
+
+
+    if (!amountInput) {
+        return;
+    }
+
+
+    const amount =
+        Number(
+            amountInput.value
+        );
+
+
+    if (
+        !amount ||
+        amount <= 0
+    ) {
+
+        alert(
+            "Please enter a valid amount."
+        );
+
+        return;
+
+    }
+
+
+    const btcToSell =
+        amount /
+        btcPrice;
+
+
+    if (
+        btcToSell >
+        holdings
+    ) {
+
+        alert(
+            "You don't have enough BTC to sell."
+        );
+
+        return;
+
+    }
+
+
+    holdings -= btcToSell;
+
+    balance += amount;
+
+
+    if (
+        holdings <= 0.00000001
+    ) {
+
+        holdings = 0;
+
+    }
+
+
+    saveAccount();
+
+
+    saveTrade(
+        "SELL",
+        amount,
+        btcPrice
+    );
+
+
+    updateDashboard();
+
+
+    amountInput.value = "";
+
+
+    alert(
+
+        "SELL order placed!\n\n" +
+
+        "BTC sold: " +
+        btcToSell.toFixed(6) +
+        "\n" +
+
+        "Amount: $" +
+        amount.toFixed(2)
+
+    );
+
+}
+
+
+/* =====================================================
+   BUY BUTTON
+===================================================== */
+
+const buyButton =
+    document.querySelector(
+        ".buy"
+    );
+
+
+if (buyButton) {
+
+    buyButton.addEventListener(
+        "click",
+        buyBTC
+    );
+
+}
+
+
+/* =====================================================
+   SELL BUTTON
+===================================================== */
+
+const sellButton =
+    document.querySelector(
+        ".sell"
+    );
+
+
+if (sellButton) {
+
+    sellButton.addEventListener(
+        "click",
+        sellBTC
+    );
+
+}
+
+
+/* =====================================================
+   ORDER INPUT
+===================================================== */
+
+const amountInput =
+    document.getElementById(
+        "tradeAmount"
+    );
+
+
+if (amountInput) {
+
+    amountInput.addEventListener(
+        "input",
+        updateDashboard
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE PRICE
+===================================================== */
+
+function updateBTCPrice() {
+
+    const movement =
+        (
+            Math.random() -
+            0.5
+        ) *
+        500;
+
+
+    btcPrice += movement;
+
+
+    if (
+        btcPrice < 100
+    ) {
+
+        btcPrice = 100;
+
+    }
+
+
+    const priceElement =
+        document.getElementById(
+            "price"
+        );
+
+
+    const orderPriceElement =
+        document.getElementById(
+            "orderPrice"
+        );
+
+
+    const watchElement =
+        document.getElementById(
+            "btcWatch"
+        );
+
+
+    if (priceElement) {
+
+        priceElement.textContent =
+            "$" +
+            btcPrice.toFixed(2);
+
+    }
+
+
+    if (orderPriceElement) {
+
+        orderPriceElement.textContent =
+            "$" +
+            btcPrice.toFixed(2);
+
+    }
+
+
+    if (watchElement) {
+
+        watchElement.textContent =
+            "$" +
+            btcPrice.toFixed(2);
+
+    }
+
+
+    updateDashboard();
+
+}
+
+
+/* =====================================================
+   START PRICE SIMULATION
+===================================================== */
+
+setInterval(
+    updateBTCPrice,
+    2000
+);
+
+
+/* =====================================================
+   INITIAL UPDATE
+===================================================== */
+
+saveAccount();
+
+updateDashboard();
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0b1120;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #111827;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #22c55e;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: white;
+}
+
+main {
+    width: 88%;
+    max-width: 1400px;
+    margin: auto;
+    padding: 35px 0;
+}
+
+.welcome p,
+.learn > p {
+    color: #22c55e;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+    margin-top: 5px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.card {
+    background: #111827;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.card p {
+    color: #94a3b8;
+}
+
+.card h2 {
+    font-size: 28px;
+}
+
+.card span {
+    color: #22c55e;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+}
+
+.chart-box,
+.watchlist,
+.trade-panel,
+.trade-history {
+    background: #111827;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.chart-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-top p {
+    color: #94a3b8;
+}
+
+.chart-top h2 {
+    margin-top: 5px;
+}
+
+.chart-top button {
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #1f2937;
+    color: white;
+    cursor: pointer;
+}
+
+.chart-top button.active {
+    background: #22c55e;
+}
+
+.chart {
+    height: 350px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            rgba(255,255,255,0.04) 1px,
+            transparent 1px
+        );
+    background-size: 100% 50px;
+}
+
+.candles {
+    position: absolute;
+    inset: 15px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.candle {
+    width: 14px;
+    height: 35%;
+    position: relative;
+    border-radius: 2px;
+    transition: height 0.5s;
+}
+
+.candle::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 120%;
+    left: 50%;
+    top: -10%;
+    transform: translateX(-50%);
+}
+
+.candle.up {
+    background: #22c55e;
+}
+
+.candle.up::after {
+    background: #22c55e;
+}
+
+.candle.down {
+    background: #ef4444;
+}
+
+.candle.down::after {
+    background: #ef4444;
+}
+
+.asset {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px;
+    margin-top: 10px;
+    background: #1f2937;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.asset:hover {
+    background: #293548;
+}
+
+.active-asset {
+    border: 1px solid #22c55e;
+}
+
+.trade-panel {
+    margin-top: 25px;
+}
+
+.trading-pair {
+    color: #94a3b8;
+}
+
+.order-price {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px;
+    margin: 15px 0;
+    background: #1f2937;
+    border-radius: 8px;
+}
+
+.order-price span {
+    color: #94a3b8;
+}
+
+.trade-panel label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.trade-panel input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    background: #0b1120;
+    color: white;
+    font-size: 16px;
+}
+
+.order-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.order-preview div {
+    padding: 14px;
+    background: #1f2937;
+    border-radius: 8px;
+}
+
+.order-preview span {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.order-preview strong {
+    display: block;
+    margin-top: 6px;
+}
+
+.trade-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+.trade-buttons button {
+    flex: 1;
+    padding: 14px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy {
+    background: #16a34a;
+}
+
+.buy:hover {
+    background: #15803d;
+}
+
+.sell {
+    background: #dc2626;
+}
+
+.sell:hover {
+    background: #b91c1c;
+}
+
+.trade-info {
+    margin-top: 20px;
+}
+
+.trade-info p {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #1f2937;
+}
+
+.trade-history {
+    margin-top: 25px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-top: 10px;
+    background: #1f2937;
+    border-radius: 10px;
+}
+
+.history-item small {
+    color: #94a3b8;
+    text-align: right;
+}
+
+.learn {
+    margin-top: 40px;
+}
+
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.lessons > div {
+    background: #111827;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.lessons p {
+    color: #94a3b8;
+}
+
+.lessons button {
+    padding: 10px 15px;
+    border: 0;
+    border-radius: 7px;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 800px) {
+
+    .cards,
+    .content,
+    .lessons {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}/* =========================
+   TRADING ACADEMY LESSONS
+   ========================= */
+
+.lesson-window {
+    position: relative;
+    margin-top: 30px;
+    padding: 30px;
+    background: #111827;
+    border-radius: 15px;
+    border: 1px solid #263244;
+}
+
+.lesson-window h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.lesson-window h3 {
+    margin-top: 25px;
+}
+
+.lesson-window p,
+.lesson-window li {
+    color: #cbd5e1;
+    line-height: 1.7;
+}
+
+.lesson-window li {
+    margin: 10px 0;
+}
+
+.lesson-window strong {
+    color: white;
+}
+
+.close-lesson {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    border: none;
+    background: #ef4444;
+    color: white;
+    border-radius: 7px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.close-lesson:hover {
+    background: #dc2626;
+}
+
+.lesson-card button {
+    cursor: pointer;
+}/* =========================
+   RESET ACCOUNT
+   ========================= */
+
+.reset-account {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+
+    border: 1px solid #ef4444;
+    border-radius: 8px;
+
+    background: transparent;
+    color: #ef4444;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.reset-account:hover {
+    background: #ef4444;
+    color: white;
+}/* =========================
+   MARKETS PAGE
+   ========================= */
+
+.market-search {
+    margin: 25px 0;
+}
+
+.market-search input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 15px;
+
+    border: 1px solid #374151;
+    border-radius: 10px;
+
+    background: #111827;
+    color: white;
+
+    font-size: 16px;
+}
+
+.market-table {
+    background: #111827;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.market-header,
+.market-row {
+    display: grid;
+    grid-template-columns:
+        2fr 1fr 1fr 100px;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px;
+}
+
+.market-header {
+    color: #94a3b8;
+    border-bottom: 1px solid #263244;
+}
+
+.market-row {
+    border-bottom: 1px solid #1f2937;
+}
+
+.market-row:last-child {
+    border-bottom: none;
+}
+
+.market-row:hover {
+    background: #172033;
+}
+
+.market-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.market-row small {
+    color: #64748b;
+}
+
+.market-row button {
+    padding: 10px;
+
+    border: none;
+    border-radius: 7px;
+
+    background: #22c55e;
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.market-row button:hover {
+    background: #16a34a;
+}
+
+.positive {
+    color: #22c55e;
+}
+
+.negative {
+    color: #ef4444;
+}
+
+.market-info {
+    margin-top: 25px;
+
+    padding: 25px;
+
+    background: #111827;
+
+    border-radius: 15px;
+}
+
+.market-info p {
+    color: #94a3b8;
+}
+
+
+@media (max-width: 700px) {
+
+    .market-header {
+        display: none;
+    }
+
+    .market-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}/* =========================
+   PORTFOLIO PAGE
+   ========================= */
+
+.portfolio-section {
+    margin-top: 30px;
+}
+
+.portfolio-section h2 {
+    margin-bottom: 15px;
+}
+
+.portfolio-table {
+    background: #111827;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.portfolio-header,
+.portfolio-row {
+    display: grid;
+    grid-template-columns:
+        2fr 1fr 1fr 1fr;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 20px;
+}
+
+.portfolio-header {
+    color: #94a3b8;
+    border-bottom: 1px solid #263244;
+}
+
+.portfolio-row {
+    border-bottom: 1px solid #1f2937;
+}
+
+.portfolio-row:last-child {
+    border-bottom: none;
+}
+
+.portfolio-row:hover {
+    background: #172033;
+}
+
+@media (max-width: 700px) {
+
+    .portfolio-header {
+        display: none;
+    }
+
+    .portfolio-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}#tradingChart {
+    width: 100%;
+    height: 400px;
+    display: block;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nigs Tutorial</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080d18;
+    color: white;
+}
+
+header {
+    background: #0d1422;
+    border-bottom: 1px solid #202b3d;
+    padding: 18px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #22c55e;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+nav a {
+    color: #9ca8ba;
+    text-decoration: none;
+}
+
+.user {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.logout {
+    background: #ef4444;
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px;
+}
+
+.welcome p {
+    color: #22c55e;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    font-size: 38px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.card,
+.panel {
+    background: #111927;
+    border: 1px solid #202b3d;
+    border-radius: 15px;
+    padding: 23px;
+}
+
+.card p {
+    color: #8995a8;
+}
+
+.green {
+    color: #22c55e;
+}
+
+.red {
+    color: #ef4444;
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+}
+
+.chart {
+    height: 380px;
+    background: #0b111d;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.asset {
+    display: flex;
+    justify-content: space-between;
+    padding: 17px 5px;
+    border-bottom: 1px solid #202b3d;
+}
+
+.asset span {
+    color: #8995a8;
+}
+
+.trading {
+    margin-top: 25px;
+}
+
+.trade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 120px 120px;
+    gap: 12px;
+}
+
+label {
+    display: block;
+    color: #8995a8;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 13px;
+    background: #0b111d;
+    color: white;
+    border: 1px solid #29364c;
+    border-radius: 8px;
+}
+
+button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buy {
+    background: #22c55e;
+}
+
+.sell {
+    background: #ef4444;
+    color: white;
+}
+
+.history {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: #8995a8;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 13px 8px;
+    border-bottom: 1px solid #202b3d;
+}
+
+.buy-text {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.sell-text {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.clear {
+    margin-top: 20px;
+    background: #29364c;
+    color: white;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 40px;
+}
+
+@media(max-width:800px) {
+
+    header {
+        padding: 15px;
+    }
+
+    nav a {
+        display: none;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        grid-template-columns: 1fr;
+    }
+
+    .trade-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+NIGS <span>TUTORIAL</span>
+</div>
+
+<nav>
+
+<a href="index.html">Dashboard</a>
+<a href="markets.html">Markets</a>
+<a href="portfolio.html">Portfolio</a>
+
+<span class="user" id="username">
+👤 Guest
+</span>
+
+<button class="logout" onclick="logout()">
+Logout
+</button>
+
+</nav>
+
+</header>
+
+<main>
+
+<section class="welcome">
+
+<p>WELCOME</p>
+
+<h1>
+Nigs Tutorial Dashboard
+</h1>
+
+</section>
+
+
+<section class="cards">
+
+<div class="card">
+
+<p>Portfolio Value</p>
+
+<h2 id="portfolio">
+$10,000.00
+</h2>
+
+<span class="green">
+Paper Trading
+</span>
+
+</div>
+
+
+<div class="card">
+
+<p>Profit / Loss</p>
+
+<h2 id="profit">
+$0.00
+</h2>
+
+</div>
+
+
+<div class="card">
+
+<p>Available Cash</p>
+
+<h2 id="cash">
+$10,000.00
+</h2>
+
+</div>
+
+</section>
+
+
+<section class="content">
+
+<div class="panel">
+
+<div style="
+display:flex;
+justify-content:space-between;
+">
+
+<div>
+
+<p style="color:#8995a8;">
+BTC / USD
+</p>
+
+<h2 id="price">
+$68,420.50
+</h2>
+
+</div>
+
+<strong class="green">
+LIVE
+</strong>
+
+</div>
+
+<div class="chart">
+
+<canvas id="chart"></canvas>
+
+</div>
+
+</div>
+
+
+<div class="panel">
+
+<h2>Watchlist</h2>
+
+<div class="asset">
+<b>BTC</b>
+<span id="btcPrice">$68,420</span>
+</div>
+
+<div class="asset">
+<b>ETH</b>
+<span>$3,420</span>
+</div>
+
+<div class="asset">
+<b>AAPL</b>
+<span>$227.10</span>
+</div>
+
+<div class="asset">
+<b>TSLA</b>
+<span>$341.20</span>
+</div>
+
+</div>
+
+</section>
+
+
+<section class="panel trading">
+
+<h2>Paper Trading</h2>
+
+<div class="trade-grid">
+
+<div>
+
+<label>Amount (USD)</label>
+
+<input
+id="amount"
+type="number"
+placeholder="100"
+min="1"
+>
+
+</div>
+
+<div>
+
+<label>Asset</label>
+
+<select>
+<option>BTC / USD</option>
+</select>
+
+</div>
+
+<button
+class="buy"
+onclick="buy()"
+>
+BUY
+</button>
+
+<button
+class="sell"
+onclick="sell()"
+>
+SELL
+</button>
+
+</div>
+
+<p>
+BTC Holdings:
+<strong id="holdings">
+0 BTC
+</strong>
+</p>
+
+</section>
+
+
+<section class="panel history">
+
+<h2>Trade History</h2>
+
+<div id="history">
+<p style="color:#8995a8;">
+No trades yet.
+</p>
+</div>
+
+<button
+class="clear"
+onclick="clearHistory()"
+>
+Clear History
+</button>
+
+</section>
+
+</main>
+
+
+<footer>
+
+Nigs Tutorial © 2026
+
+<br><br>
+
+Paper trading only — no real money is involved.
+
+</footer>
+
+
+<script>
+
+/* USER */
+
+let username =
+localStorage.getItem("nigs_username");
+
+if (username) {
+
+document.getElementById("username")
+.textContent = "👤 " + username;
+
+}
+
+
+/* ACCOUNT */
+
+let balance =
+Number(localStorage.getItem("tradex_balance"));
+
+if (isNaN(balance)) {
+balance = 10000;
+}
+
+let btc =
+Number(localStorage.getItem("tradex_holdings"));
+
+if (isNaN(btc)) {
+btc = 0;
+}
+
+let btcPrice = 68420.50;
+
+
+/* SAVE */
+
+function save() {
+
+localStorage.setItem(
+"tradex_balance",
+balance
+);
+
+localStorage.setItem(
+"tradex_holdings",
+btc
+);
+
+}
+
+
+/* BUY */
+
+function buy() {
+
+let amount =
+Number(
+document.getElementById("amount").value
+);
+
+if (!amount || amount <= 0) {
+
+alert("Enter an amount.");
+
+return;
+
+}
+
+if (amount > balance) {
+
+alert("Not enough virtual cash.");
+
+return;
+
+}
+
+let quantity =
+amount / btcPrice;
+
+balance -= amount;
+
+btc += quantity;
+
+save();
+
+addTrade(
+"BUY",
+amount,
+quantity
+);
+
+update();
+
+document.getElementById("amount").value = "";
+
+}
+
+
+/* SELL */
+
+function sell() {
+
+let amount =
+Number(
+document.getElementById("amount").value
+);
+
+if (!amount || amount <= 0) {
+
+alert("Enter an amount.");
+
+return;
+
+}
+
+let quantity =
+amount / btcPrice;
+
+if (quantity > btc) {
+
+alert("Not enough BTC.");
+
+return;
+
+}
+
+btc -= quantity;
+
+balance += amount;
+
+save();
+
+addTrade(
+"SELL",
+amount,
+quantity
+);
+
+update();
+
+document.getElementById("amount").value = "";
+
+}
+
+
+/* HISTORY */
+
+function getHistory() {
+
+return JSON.parse(
+localStorage.getItem("tradex_history")
+|| "[]"
+);
+
+}
+
+
+function addTrade(
+type,
+amount,
+quantity
+) {
+
+let history =
+getHistory();
+
+history.push({
+
+type: type,
+asset: "BTC",
+amount: amount,
+quantity: quantity,
+price: btcPrice,
+time: new Date().toLocaleString()
+
+});
+
+localStorage.setItem(
+"tradex_history",
+JSON.stringify(history)
+);
+
+showHistory();
+
+}
+
+
+function showHistory() {
+
+let history =
+getHistory();
+
+let box =
+document.getElementById("history");
+
+if (!history.length) {
+
+box.innerHTML =
+'<p style="color:#8995a8;">No trades yet.</p>';
+
+return;
+
+}
+
+let html = `
+<table>
+
+<tr>
+<th>Type</th>
+<th>Asset</th>
+<th>Quantity</th>
+<th>Amount</th>
+<th>Price</th>
+<th>Time</th>
+</tr>
+`;
+
+history.slice().reverse().forEach(
+trade => {
+
+html += `
+
+<tr>
+
+<td class="${
+trade.type === "BUY"
+? "buy-text"
+: "sell-text"
+}">
+${trade.type}
+</td>
+
+<td>${trade.asset}</td>
+
+<td>
+${Number(trade.quantity).toFixed(6)}
+</td>
+
+<td>
+$${Number(trade.amount).toFixed(2)}
+</td>
+
+<td>
+$${Number(trade.price).toFixed(2)}
+</td>
+
+<td>${trade.time}</td>
+
+</tr>
+
+`;
+
+});
+
+html += "</table>";
+
+box.innerHTML = html;
+
+}
+
+
+/* UPDATE */
+
+function update() {
+
+let value =
+balance +
+btc * btcPrice;
+
+let profit =
+value - 10000;
+
+document.getElementById("cash")
+.textContent =
+"$" + balance.toFixed(2);
+
+document.getElementById("portfolio")
+.textContent =
+"$" + value.toFixed(2);
+
+document.getElementById("profit")
+.textContent =
+(profit >= 0 ? "+$" : "-$")
++ Math.abs(profit).toFixed(2);
+
+document.getElementById("holdings")
+.textContent =
+btc.toFixed(6) + " BTC";
+
+document.getElementById("price")
+.textContent =
+"$" + btcPrice.toFixed(2);
+
+document.getElementById("btcPrice")
+.textContent =
+"$" + btcPrice.toFixed(2);
+
+}
+
+
+/* CLEAR HISTORY */
+
+function clearHistory() {
+
+localStorage.removeItem(
+"tradex_history"
+);
+
+showHistory();
+
+}
+
+
+/* LOGOUT */
+
+function logout() {
+
+localStorage.removeItem(
+"nigs_logged_in"
+);
+
+localStorage.removeItem(
+"nigs_username"
+);
+
+window.location.href =
+"login.html";
+
+}
+
+
+/* CANDLESTICK CHART */
+
+const canvas =
+document.getElementById("chart");
+
+const ctx =
+canvas.getContext("2d");
+
+
+function drawChart() {
+
+let width =
+canvas.clientWidth;
+
+let height =
+canvas.clientHeight;
+
+canvas.width = width;
+canvas.height = height;
+
+ctx.clearRect(
+0,
+0,
+width,
+height
+);
+
+
+/* GRID */
+
+ctx.strokeStyle = "#1c2738";
+
+for (
+let i = 0;
+i < 7;
+i++
+) {
+
+let y =
+20 +
+(height - 40) / 6 * i;
+
+ctx.beginPath();
+
+ctx.moveTo(0,y);
+
+ctx.lineTo(width,y);
+
+ctx.stroke();
+
+}
+
+
+/* CANDLES */
+
+let candles = [];
+
+let current = btcPrice;
+
+for (
+let i = 0;
+i < 35;
+i++
+) {
+
+let open = current;
+
+let close =
+open +
+(Math.random() - .5)
+* 1500;
+
+let high =
+Math.max(open,close)
++ 400;
+
+let low =
+Math.min(open,close)
+- 400;
+
+candles.push({
+open,
+close,
+high,
+low
+});
+
+current = close;
+
+}
+
+
+let highest =
+Math.max(
+...candles.map(c => c.high)
+);
+
+let lowest =
+Math.min(
+...candles.map(c => c.low)
+);
+
+let range =
+highest - lowest;
+
+
+function y(value) {
+
+return height - 20 -
+(
+(value - lowest)
+/
+range
+) *
+(height - 40);
+
+}
+
+
+let spacing =
+width / candles.length;
+
+
+candles.forEach(
+(candle,i) => {
+
+let x =
+i * spacing +
+spacing / 2;
+
+let openY =
+y(candle.open);
+
+let closeY =
+y(candle.close);
+
+let highY =
+y(candle.high);
+
+let lowY =
+y(candle.low);
+
+let up =
+candle.close >=
+candle.open;
+
+ctx.strokeStyle =
+up
+? "#22c55e"
+: "#ef4444";
+
+ctx.beginPath();
+
+ctx.moveTo(x,highY);
+
+ctx.lineTo(x,lowY);
+
+ctx.stroke();
+
+ctx.fillStyle =
+up
+? "#22c55e"
+: "#ef4444";
+
+ctx.fillRect(
+
+x - 5,
+
+Math.min(
+openY,
+closeY
+),
+
+10,
+
+Math.max(
+3,
+Math.abs(
+closeY-openY
+)
+)
+
+);
+
+});
+
+}
+
+
+/* PRICE SIMULATION */
+
+function priceUpdate() {
+
+btcPrice +=
+(Math.random()-.5)
+* 500;
+
+update();
+
+drawChart();
+
+}
+
+
+save();
+
+update();
+
+showHistory();
+
+drawChart();
+
+setInterval(
+priceUpdate,
+3000
+);
+
+window.addEventListener(
+"resize",
+drawChart
+);
+
+</script>
+
+</body>
+</html>
